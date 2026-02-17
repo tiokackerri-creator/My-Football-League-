@@ -3,35 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wolves Shirt Shop</title>
+    <title>Manchester United Shop</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
         * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
-        body { background: #0b0e14; color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        body { background: #000; color: #fff; margin: 0; padding-bottom: 80px; }
+        .header { background: #da291c; color: white; padding: 15px; text-align: center; font-weight: bold; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .container { padding: 15px; max-width: 1000px; margin: auto; }
         
-        .shop-card { 
-            background: #1a1f29; border-radius: 15px; padding: 20px; 
-            border: 1px solid #334155; text-align: center; max-width: 300px; 
-            width: 90%; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        /* จัดวางแบบ 4 ช่องสำหรับจอใหญ่ และ 2 ช่องสำหรับมือถือ */
+        .shop-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
         }
-        .shop-card h2 { color: #FDB913; margin-top: 0; }
-        .shirt-img { width: 100%; max-width: 200px; border-radius: 10px; margin-bottom: 15px; }
-        .price { color: #FDB913; font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
-        .btn-buy { 
-            background: #FDB913; color: #231F20; border: none; padding: 12px 25px; 
-            border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.1rem;
+        @media (min-width: 768px) {
+            .shop-grid { grid-template-columns: repeat(4, 1fr); }
         }
+
+        .product-card { background: #1a1a1a; border-radius: 12px; padding: 10px; border: 1px solid #333; text-align: center; transition: 0.3s; }
+        .product-card:hover { border-color: #da291c; }
+        .img-box { width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px; }
+        .name { font-size: 0.85rem; margin: 5px 0; height: 40px; color: #ccc; }
+        .price { color: #da291c; font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; }
+        .btn-buy { background: #da291c; color: white; border: none; width: 100%; padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <div class="shop-card">
-        <h2>Wolves Home Kit</h2>
-        <img src="https://assets.website-files.com/5f818817b1ff456e72922ef6/6090c23932e635f6063b7156_product-image-nike-replica-home-shirt-2020-21-youth.png" alt="Wolves Home Kit" class="shirt-img">
-        <p>เสื้อเหย้า Wolves (2020/21)</p>
-        <div class="price">฿2,900</div>
-        <button class="btn-buy" onclick="alert('ซื้อเสื้อแล้วครับ!')">ซื้อเลย!</button>
+<div class="header">MAN UTD OFFICIAL STORE 🔴</div>
+
+<div class="container">
+    <h3 style="border-left: 4px solid #da291c; padding-left: 10px;">Jersey Collection</h3>
+    <div class="shop-grid">
+        <div class="product-card">
+            <img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-home-shirt-2024-25_ss5_p-200588448+u-z7v950f5pxt26v2p79ay+v-87c674e76001479294e073f009088683.jpg?_hv=2&w=900" class="img-box">
+            <div class="name">Home Kit 2025/26</div>
+            <div class="price">฿2,900</div>
+            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2026 สำเร็จ!')">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-away-shirt-2024-25_ss5_p-200588481+u-sh65f6mrvj0xst9b02n2+v-4f57c5031908479e9da28816f1a89669.jpg?_hv=2&w=900" class="img-box">
+            <div class="name">Away Kit 2024/25</div>
+            <div class="price">฿2,900</div>
+            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2025 สำเร็จ!')">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.classicfootballshirts.co.uk/media/catalog/product/m/u/munt07-h-pc-1_1_1.jpg" class="img-box">
+            <div class="name">Retro Home 2007/08</div>
+            <div class="price">฿4,500</div>
+            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2007 สำเร็จ!')">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.classicfootballshirts.co.uk/media/catalog/product/m/u/munt04-h-015a_2.jpg" class="img-box">
+            <div class="name">Vintage Home 2004/05</div>
+            <div class="price">฿3,900</div>
+            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2005 สำเร็จ!')">ซื้อเลย</button>
+        </div>
     </div>
+</div>
 
 </body>
-</html>
+    </html>
