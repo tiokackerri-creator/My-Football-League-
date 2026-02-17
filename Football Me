@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wolves Shirt Shop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background: #0b0e14; color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        
+        .shop-card { 
+            background: #1a1f29; border-radius: 15px; padding: 20px; 
+            border: 1px solid #334155; text-align: center; max-width: 300px; 
+            width: 90%; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .shop-card h2 { color: #FDB913; margin-top: 0; }
+        .shirt-img { width: 100%; max-width: 200px; border-radius: 10px; margin-bottom: 15px; }
+        .price { color: #FDB913; font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+        .btn-buy { 
+            background: #FDB913; color: #231F20; border: none; padding: 12px 25px; 
+            border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shop-card">
+        <h2>Wolves Home Kit</h2>
+        <img src="https://assets.website-files.com/5f818817b1ff456e72922ef6/6090c23932e635f6063b7156_product-image-nike-replica-home-shirt-2020-21-youth.png" alt="Wolves Home Kit" class="shirt-img">
+        <p>เสื้อเหย้า Wolves (2020/21)</p>
+        <div class="price">฿2,900</div>
+        <button class="btn-buy" onclick="alert('ซื้อเสื้อแล้วครับ!')">ซื้อเลย!</button>
+    </div>
+
+</body>
+</html>
