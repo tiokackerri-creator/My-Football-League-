@@ -3,68 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Short Football App</title>
+    <title>Wolves Shirt Shop</title>
     <style>
-        body { font-family: sans-serif; background: #111; color: #fff; margin: 0; padding: 15px; }
-        .page { display: none; } .active { display: block; }
-        .card { background: #222; padding: 20px; border-radius: 10px; margin-bottom: 10px; }
-        input, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: none; }
-        button { background: #007bff; color: #fff; cursor: pointer; font-weight: bold; }
-        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-        th, td { border-bottom: 1px solid #444; padding: 8px; text-align: left; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background: #0b0e14; color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        
+        .shop-card { 
+            background: #1a1f29; border-radius: 15px; padding: 20px; 
+            border: 1px solid #334155; text-align: center; max-width: 300px; 
+            width: 90%; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .shop-card h2 { color: #FDB913; margin-top: 0; }
+        .shirt-img { width: 100%; max-width: 200px; border-radius: 10px; margin-bottom: 15px; }
+        .price { color: #FDB913; font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+        .btn-buy { 
+            background: #FDB913; color: #231F20; border: none; padding: 12px 25px; 
+            border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.1rem;
+        }
     </style>
 </head>
 <body>
 
-    <div id="p1" class="page active">
-        <div class="card">
-            <h2>สมัครสมาชิก</h2>
-            <input type="text" placeholder="ชื่อ">
-            <button onclick="go('p2')">เข้าสู่ระบบ</button>
-        </div>
+    <div class="shop-card">
+        <h2>Wolves Home Kit</h2>
+        <img src="https://assets.website-files.com/5f818817b1ff456e72922ef6/6090c23932e635f6063b7156_product-image-nike-replica-home-shirt-2020-21-youth.png" alt="Wolves Home Kit" class="shirt-img">
+        <p>เสื้อเหย้า Wolves (2020/21)</p>
+        <div class="price">฿2,900</div>
+        <button class="btn-buy" onclick="alert('ซื้อเสื้อแล้วครับ!')">ซื้อเลย!</button>
     </div>
 
-    <div id="p2" class="page">
-        <h3>ตารางคะแนน กลุ่ม A</h3>
-        <div class="card">
-            <table>
-                <thead><tr><th>#</th><th>ทีม</th><th>แต้ม</th><th>+</th></tr></thead>
-                <tbody id="list"></tbody>
-            </table>
-        </div>
-
-        <h3>ร้านค้า</h3>
-        <div class="grid">
-            <div class="card">👕 เสื้อ<button onclick="alert('ซื้อแล้ว')">900.-</button></div>
-            <div class="card">⚽ บอล<button onclick="alert('ซื้อแล้ว')">500.-</button></div>
-        </div>
-        <button style="background:red" onclick="go('p1')">ออกจากระบบ</button>
-    </div>
-
-    <script>
-        let teams = [
-            {n: "พีเอสวี (1)", p: 0}, {n: "แมนซิตี้ (2)", p: 0}, {n: "ลิเวอร์พูล (3)", p: 0},
-            {n: "ลียง", p: 0}, {n: "มิลาน", p: 0}, {n: "มาดริด", p: 0}, {n: "แมนยู", p: 0}
-        ];
-
-        function go(id) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            draw();
-        }
-
-        function draw() {
-            teams.sort((a, b) => b.p - a.p);
-            let html = "";
-            teams.forEach((t, i) => {
-                html += `<tr><td>${i+1}</td><td>${t.n}</td><td>${t.p}</td>
-                <td><button onclick="add(${i})" style="width:auto; padding:2px 8px">+</button></td></tr>`;
-            });
-            document.getElementById('list').innerHTML = html;
-        }
-
-        function add(i) { teams[i].p += 3; draw(); }
-    </script>
 </body>
-                  </html>
+</html>
