@@ -3,68 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manchester United Shop</title>
+    <title>MU & MC Shop</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
-        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
-        body { background: #000; color: #fff; margin: 0; padding-bottom: 80px; }
-        .header { background: #da291c; color: white; padding: 15px; text-align: center; font-weight: bold; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-        .container { padding: 15px; max-width: 1000px; margin: auto; }
-        
-        /* จัดวางแบบ 4 ช่องสำหรับจอใหญ่ และ 2 ช่องสำหรับมือถือ */
-        .shop-grid { 
-            display: grid; 
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 15px; 
-        }
-        @media (min-width: 768px) {
-            .shop-grid { grid-template-columns: repeat(4, 1fr); }
-        }
-
-        .product-card { background: #1a1a1a; border-radius: 12px; padding: 10px; border: 1px solid #333; text-align: center; transition: 0.3s; }
-        .product-card:hover { border-color: #da291c; }
-        .img-box { width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px; }
-        .name { font-size: 0.85rem; margin: 5px 0; height: 40px; color: #ccc; }
-        .price { color: #da291c; font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; }
-        .btn-buy { background: #da291c; color: white; border: none; width: 100%; padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; margin: 0; }
+        .nav { background: #222; padding: 15px; position: sticky; top: 0; }
+        .btn { padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 5px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+        .card { background: #111; border: 1px solid #333; padding: 10px; border-radius: 10px; display: none; }
+        .card.show { display: block; }
+        img { width: 100%; border-radius: 5px; background: white; }
+        .price { color: #f1c40f; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div class="header">MAN UTD OFFICIAL STORE 🔴</div>
-
-<div class="container">
-    <h3 style="border-left: 4px solid #da291c; padding-left: 10px;">Jersey Collection</h3>
-    <div class="shop-grid">
-        <div class="product-card">
-            <img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-home-shirt-2024-25_ss5_p-200588448+u-z7v950f5pxt26v2p79ay+v-87c674e76001479294e073f009088683.jpg?_hv=2&w=900" class="img-box">
-            <div class="name">Home Kit 2025/26</div>
-            <div class="price">฿2,900</div>
-            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2026 สำเร็จ!')">ซื้อเลย</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-away-shirt-2024-25_ss5_p-200588481+u-sh65f6mrvj0xst9b02n2+v-4f57c5031908479e9da28816f1a89669.jpg?_hv=2&w=900" class="img-box">
-            <div class="name">Away Kit 2024/25</div>
-            <div class="price">฿2,900</div>
-            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2025 สำเร็จ!')">ซื้อเลย</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://www.classicfootballshirts.co.uk/media/catalog/product/m/u/munt07-h-pc-1_1_1.jpg" class="img-box">
-            <div class="name">Retro Home 2007/08</div>
-            <div class="price">฿4,500</div>
-            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2007 สำเร็จ!')">ซื้อเลย</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://www.classicfootballshirts.co.uk/media/catalog/product/m/u/munt04-h-015a_2.jpg" class="img-box">
-            <div class="name">Vintage Home 2004/05</div>
-            <div class="price">฿3,900</div>
-            <button class="btn-buy" onclick="alert('สั่งซื้อปี 2005 สำเร็จ!')">ซื้อเลย</button>
-        </div>
-    </div>
+<div class="nav">
+    <button class="btn" style="background:#da291c; color:#fff" onclick="show('utd')">Man Utd</button>
+    <button class="btn" style="background:#6caddf; color:#fff" onclick="show('city')">Man City</button>
 </div>
 
+<div class="grid">
+    <div class="card utd show"><img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-home-shirt-2024-25_ss5_p-200588448+u-z7v950f5pxt26v2p79ay+v-87c674e76001479294e073f009088683.jpg"><p>Home 2026</p><div class="price">$50</div><button onclick="alert('ซื้อแล้ว')">ซื้อ</button></div>
+    <div class="card utd show"><img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-away-shirt-2024-25_ss5_p-200588481+u-sh65f6mrvj0xst9b02n2+v-4f57c5031908479e9da28816f1a89669.jpg"><p>Away 2025</p><div class="price">$50</div><button onclick="alert('ซื้อแล้ว')">ซื้อ</button></div>
+    
+    <div class="card city"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/774945/01/fnd/THA/fmt/png/Manchester-City-Home-24/25-Replica-Jersey"><p>City Home</p><div class="price">$50</div><button onclick="alert('ซื้อแล้ว')">ซื้อ</button></div>
+    <div class="card city"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/774951/01/fnd/THA/fmt/png/Manchester-City-Away-24/25-Replica-Jersey"><p>City Away</p><div class="price">$50</div><button onclick="alert('ซื้อแล้ว')">ซื้อ</button></div>
+</div>
+
+<script>
+    function show(team) {
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('show'));
+        document.querySelectorAll('.' + team).forEach(c => c.classList.add('show'));
+    }
+</script>
+
 </body>
-    </html>
+</html>
